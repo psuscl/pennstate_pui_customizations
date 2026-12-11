@@ -28,7 +28,7 @@
 	<% ASUtils.find_local_directories('public/views/layout_head.html.erb').each do |template| %>
 		<% if File.exists?(template) %>
 			<!-- Begin plugin layout -->
-			<%= render :inline => File.read(template) %>
+			<%= render :template => ViewHelper.relative_plugin_view_path(template) if File.exists?(template) %>
 			<!-- End plugin layout -->
 		<% end %>
 	<% end %>
@@ -40,12 +40,13 @@
 	<% ASUtils.find_local_directories('public/views/body_top.html.erb').each do |template| %>
 		<% if File.exists?(template) %>
 			<!-- Begin plugin layout -->
-			<%= render :file => template %>
+			<%= render :template => ViewHelper.relative_plugin_view_path(template) if File.exists?(template) %>
 			<!-- End plugin layout -->
 		<% end %>
 	<% end %>
 
 	<%= render partial: 'shared/skipnav' %>
+
 	<%= render partial: 'shared/header' %>
 
 	<!-- Begin plugin layout -->
@@ -68,6 +69,7 @@
 	<!-- End plugin layout -->
 
 	<main id="maincontent" class="container-fluid mt-2 p-2 flex-grow-1">
+		<a id="maincontent" tabindex="-1" href="#maincontent"></a>
 		<%= flash_messages %>
 		<%= yield %>
 	</main>
