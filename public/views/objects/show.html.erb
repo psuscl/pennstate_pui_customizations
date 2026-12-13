@@ -1,24 +1,25 @@
 <% 
+  # need to get the resource title from breadcrumbs
   if defined?(@context) && !@context.blank?
     resource = @context.find{|bread| bread[:type] == "resource"}
     resource_title = resource[:crumb]
   end
 %>
 
-<%
-  if @result.instance_of?(ArchivalObject) || @has_children
-    if @result.kind_of?(DigitalObject)
-      heading_text = t('dig_cont_arr')
-    else
-      heading_text = t('cont_arr')
-    end
-  end
-%>
-
 <a name="main" title="<%= t('internal_links.main') %>"></a>
 
-<div class="row flex-column flex-lg-row" id="main-content">
+<div id="main-content" class="row flex-column flex-lg-row">
   <div id="sidebar" class="h-max p-0 col-12 col-lg-4 sidebar sidebar-container">
+    <%
+      if @result.instance_of?(ArchivalObject) || @has_children
+        if @result.kind_of?(DigitalObject)
+          heading_text = t('dig_cont_arr')
+        else
+          heading_text = t('cont_arr')
+        end
+      end
+    %>
+
     <div class="record-type-badge resource">
       <i class="<%= icon_for_type("resource") %>"></i>&#160;<%= t('resource._singular') %>
     </div>
@@ -47,13 +48,13 @@
 
     <%= render partial: 'shared/idbadge', locals: {:result => @result, :props => {:heading_level => 1, :show_id => false}} %>
     
-    <div class="page_actions">
-      <%= render partial: 'shared/page_actions', locals: {:record => @result, :title => @result.display_string, :url => request.fullpath, :cite => @result.cite } %>
-    </div>
-    
     <% if @result.iiif_manifest %>
       <%= render partial: 'shared/iiif_embed', locals: {result: @result} %>
     <% end %>
+
+    <div class="page_actions">
+      <%= render partial: 'shared/page_actions', locals: {:record => @result, :title => @result.display_string, :url => request.fullpath, :cite => @result.cite } %>
+    </div>
 
     <%= render partial: 'shared/record_innards' %>
   </div>

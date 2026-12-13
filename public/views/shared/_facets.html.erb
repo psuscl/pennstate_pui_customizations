@@ -42,7 +42,7 @@
             <%= hidden_field_tag('sort', "", :id => nil) %>
             <%= label_tag('filter_q',
                           t('actions.search_within'),
-                          :class => 'sr-only') %>
+                          :class => 'visually-hidden') %>
             <%= text_field_tag('filter_q[]',
                                nil,
                                :id => 'filter_q',
@@ -55,7 +55,7 @@
             <div class="col-md-6 year_from p-0 pr-md-1">
               <%= label_tag('filter_from_year',
                             t('search_results.filter.from_year'),
-                            :class => 'sr-only') %>
+                            :class => 'visually-hidden') %>
               <%= text_field_tag(:filter_from_year,
                                  nil,
                                  :size => 4,
@@ -67,7 +67,7 @@
             <div class="col-md-6 year_to p-0 pl-md-1 pt-3 pt-md-0">
               <%= label_tag('filter_to_year',
                             t('search_results.filter.to_year'),
-                            :class=> 'sr-only') %>
+                            :class=> 'visually-hidden') %>
               <%= text_field_tag(:filter_to_year,
                                  nil,
                                  :size => 4,
