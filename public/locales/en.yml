@@ -4,9 +4,7 @@ en:
     header_title: Archival Collections
     welcome_page_title: Welcome
     welcome_head: Penn State University Libraries Archival Collections
-    welcome_message: ""
-    announcement: >
-      📢 The Archival Collections site will experience periodic downtime from 8pm-12am EDT on Wednesday, July 29. 📢 
+    welcome_message: "" 
   actions:
     hierarch: Request Materials
     print: Print PDF

@@ -1,5 +1,3 @@
-Plugins::extend_aspace_routes(File.join(File.dirname(__FILE__), "routes.rb"))
-
 # branding image and favicon
 AppConfig[:pui_branding_img] = 'assets/pennstate.png'
 AppConfig[:pui_branding_img_alt_text] = 'Penn State University Libraries'
