@@ -39,7 +39,7 @@
           <% unless AppConfig[:pui_hide][:search_tab] %>
             <a class="btn btn-outline-light border-0 py-1 px-2" href="<%=  app_prefix('/search?reset=true') %>">
               <i class="bi bi-search" aria-hidden="true"></i>
-              <span class="sr-only"><%= I18n.t('search_tab', :target => t('archive._plural')) %></span>
+              <span class="visually-hidden"><%= I18n.t('search_tab', :target => t('archive._plural')) %></span>
             </a>
           <% end %>
           <%= render partial: 'shared/mobile_navigation' %>

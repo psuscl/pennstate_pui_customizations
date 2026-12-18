@@ -1,4 +1,4 @@
-<section id="simple_search" class="d-flex flex-row row pt-2 pb-1 align-items-center bg-light" aria-label="search the archives">
+<section id="simple_search" class="d-flex flex-row row pt-2 pb-1 align-items-center bg-light" aria-label="Search the archives">
   <div class="col-md-8">
     <% @search = Search.new unless defined?(@search) %>
     <%= form_tag(app_prefix("#{search_url}"), method: 'get', :id => 'simple_search') do %>
@@ -9,11 +9,11 @@
           <%= hidden_field_tag('op[]','', :id => 'op_') %>
         </div>
         <div class="col-sm-2 form-group mb-1">
-          <%= label_tag(:"field0", t('search-field'),:class => 'sr-only') %>
+          <%= label_tag(:"field0", t('search-field'),:class => 'visually-hidden') %>
           <%= select_tag('field[]', options_for_select(field_options, @search[:field][0]), :id=> "field0", :class=> 'form-control custom-search') %>
         </div>
         <div class="col-sm-8 form-group mb-1">
-          <%= label_tag(:"q0", t('navbar.search_placeholder'),:class => 'sr-only') %>
+          <%= label_tag(:"q0", t('navbar.search_placeholder'),:class => 'visually-hidden') %>
           <%= text_field_tag('q[]', @search[:q][0], :placeholder =>  t('navbar.search_placeholder'), :id => "q0",
                             :class=> 'form-control fill-column js-search-box') %>
         </div>

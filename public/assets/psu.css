@@ -50,6 +50,9 @@ span.component {
 
 .btn { margin: 0; }
 
+.breadcrumb { --bs-breadcrumb-font-size: 12px; }
+.breadcrumb, .breadcrumb li { display: inherit; }
+
 /* Apply primary styles to default buttons */
 .btn-default {
   --bs-btn-bg: #005fa9;
@@ -120,6 +123,11 @@ span.component {
   border: none;
 }
 
+.tree-container {
+  background-color: #fff;
+  border: none;
+}
+
 .request-tree {
   margin: 0;
   padding: 0;
@@ -133,42 +141,32 @@ ul.facet-list { padding-left: 0; }
 ul.facet-list > li,
 .more-facets li { list-style-type: none; }
 
-/* root node color and text decoration (will perma-fix later) */
-.root-node .node-title,
-.root-node .node-title:hover { color: var(--bs-body-color); }
-.root-node .node-title:hover { text-decoration: none; }
+.node-body {
+  height: inherit;
+  line-height: inherit;
+}
 
-.largetree-container .table { border-spacing: 1rem; }
+.node-row   { padding: 0.25rem; }
+.node-title { white-space: wrap; }
 
-.largetree-container .table.root div.table-row:first-child,
+.tree-container .table.root div.table-row:first-child,
 .root.node > .node-row > .node-body {
   background-color: #fff;
   font-weight: bold;
 }
-.largetree-container .table.root div.table-row:nth-of-type(2n+1) { background-color: #fff; }
+.tree-container .table.root div.table-row:nth-of-type(2n+1) { background-color: #fff; }
 
-.largetree-container .indentor, .node-expand { background-color: #fff; }
-.largetree-container .table-cell { white-space: inherit; }
+.tree-container .indentor, .node-expand { background-color: #fff; }
+.tree-container .table-cell { white-space: inherit; }
 
-.largetree-node { font-size: .8rem; }
-.largetree-node.indent-level-1 { font-size: 1rem; }
+.tree-node { font-size: .8rem; }
+.tree-node.indent-level-1 { font-size: 1rem; }
 
 .infinite-item { margin: 1rem; }
-.indent-level-1 .table-cell { padding-left: 20px; }
-.indent-level-2 .table-cell { padding-left: 20px; }
-.indent-level-3 .table-cell { padding-left: 40px; }
-.indent-level-4 .table-cell { padding-left: 60px; }
-.indent-level-5 .table-cell { padding-left: 80px; }
-.table-cell > button { margin-left: -10px; }
-
-.infinite-record-record { background-image: none; }
-
 .node-indentation {
   background-color: #fff;
   background-image: none;
 }
-
-.table-row-group > div[id*="archival_object_"] { box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px; }
 
 /* tree styles to override some things in peripheral.min.css that don't play nice with ASpace tables */
 .table > .root-row > * > * { color: rgba(var(--bs-link-color-rgb),var(--bs-link-opacity,1)); }
@@ -238,6 +236,5 @@ ul.facet-list > li,
 }
 
 .sidebar-container > :not(.filters):not(hr):not(.bg-light) {
-  padding-left: .75rem;
-  padding-left: .75rem;
+  padding-left: 0.75rem;
 }

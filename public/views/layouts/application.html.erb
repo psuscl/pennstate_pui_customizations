@@ -42,6 +42,7 @@
 	<% end %>
 
 	<%= render partial: 'shared/skipnav' %>
+
 	<%= render partial: 'shared/header' %>
 
 	<!-- Begin plugin layout -->
@@ -64,6 +65,7 @@
 	<!-- End plugin layout -->
 
 	<main id="maincontent" class="container-fluid mt-2 p-2 flex-grow-1">
+		<a id="maincontent" tabindex="-1" href="#maincontent"></a>
 		<%= flash_messages %>
 		<%= yield %>
 	</main>
